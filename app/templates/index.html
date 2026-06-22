@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VulnFlask App</title>
+</head>
+<body>
+    <h1>VulnFlask - DevSecOps Demo</h1>
+
+    <h2>Search Users (SQL Injection)</h2>
+    <form action="/search" method="get">
+        <input type="text" name="q" placeholder="e.g. admin">
+        <input type="submit" value="Search">
+    </form>
+    {% if query %}
+        <p>Query: {{ query }}</p>
+    {% endif %}
+    {% if results %}
+        <ul>
+        {% for row in results %}
+            <li>{{ row }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    <h2>Greet (Reflected XSS)</h2>
+    <form action="/greet" method="get">
+        <input type="text" name="name" placeholder="Your name">
+        <input type="submit" value="Greet">
+    </form>
+
+    <h2>Feedback (Stored XSS)</h2>
+    <form action="/feedback" method="post">
+        <input type="text" name="message" placeholder="Your message">
+        <input type="submit" value="Submit">
+    </form>
+    <a href="/feedback/view">View feedback</a>
+
+    <h2>Render Template (SSTI)</h2>
+    <form action="/render" method="get">
+        <input type="text" name="template" placeholder="Template code">
+        <input type="submit" value="Render">
+    </form>
+
+    <h2>Ping (Command Injection)</h2>
+    <form action="/ping" method="get">
+        <input type="text" name="host" placeholder="127.0.0.1">
+        <input type="submit" value="Ping">
+    </form>
+
+    <h2>Read File (Path Traversal)</h2>
+    <form action="/files" method="get">
+        <input type="text" name="path" placeholder="app.py">
+        <input type="submit" value="Read">
+    </form>
+
+    <h2>Login (Hardcoded Credentials)</h2>
+    <form action="/login" method="post">
+        <input type="text" name="username" placeholder="Username"><br>
+        <input type="password" name="password" placeholder="Password"><br>
+        <input type="submit" value="Login">
+    </form>
+
+    <p><a href="/config">View Config</a></p>
+    <p><a href="/api/secret">API Secret</a></p>
+    <p><a href="/api/data">API Data (CORS)</a></p>
+</body>
+</html>

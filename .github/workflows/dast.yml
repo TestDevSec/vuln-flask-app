@@ -1,0 +1,28 @@
+name: DAST - OWASP ZAP Scan
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  zap-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and start the app
+        run: |
+          docker compose up -d --build
+          sleep 5
+          docker compose ps
+
+      - name: Run OWASP ZAP Full Scan
+        uses: zaproxy/action-full-scan@v0.12.0
+        with:
+          target: "http://localhost:5000"
+          cmd_options: "-a -j"
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down
