@@ -54,7 +54,7 @@ def register_routes(app):
         return render_template_string(f"<pre>{content}</pre>")
 
     @app.route("/render")
-    def render_template():
+    def render_user_template():
         tmpl = request.args.get("template", "<p>default</p>")
         return render_template_string(tmpl)
 
